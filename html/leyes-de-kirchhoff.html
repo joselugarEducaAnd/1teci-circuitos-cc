@@ -100,6 +100,10 @@
 <p>No hemos incluido V<sub>5</sub> porque no pertenece a la malla que estamos considerando.</p>
 <p>Las caídas de tensión V<sub>1</sub>, V<sub>2</sub> y V<sub>3</sub> se pueden calcular mediante la ley de Ohm como \(V=R\cdot I\)</p>
 </div>
+<p><strong>Cómo se plantean las ecuaciones.</strong> Para resolver un circuito con estas leyes, la incógnita es la corriente de cada rama. En cada rama se dibuja una flecha con el sentido que supongas; lo más probable es que la corriente salga por el borne + de las fuentes. No hace falta acertar: si al resolver una corriente sale negativa, circula al revés de su flecha, con ese mismo valor.</p>
+<p>Hacen falta tantas ecuaciones como corrientes. Si el circuito tiene N nudos y R ramas, la ley de nudos se aplica en N − 1 nudos (la ecuación del último no aporta nada nuevo) y las ecuaciones que faltan salen de las mallas: M = R − (N − 1). Por ejemplo, con 2 nudos y 3 ramas hacen falta 1 ecuación de nudo y 2 de malla, como en el primer ejemplo de abajo.</p>
+<p>En cada malla se escribe la segunda ley como ΣE = ΣR·I, recorriéndola siempre en el mismo sentido (en este libro, el horario) y con este <strong>convenio de signos</strong>: una fuente va con signo + si al recorrer la malla sales de ella por su borne + y con signo − si sales por el −; un término R·I va con signo + si recorres la resistencia en el sentido de la flecha de su corriente y con signo − si la recorres en contra. Por ejemplo, si en una malla sales por el + de una fuente de 6 V, atraviesas una resistencia de 2 Ω a favor de I<sub>1</sub> y otra de 3 Ω en contra de I<sub>2</sub>, la ecuación es 6 = 2·I<sub>1</sub> − 3·I<sub>2</sub>.</p>
+<p>Al terminar, el <strong>balance de potencias</strong> comprueba el resultado: la potencia que entregan las fuentes (E·I en cada una) tiene que ser igual a la que disipan las resistencias (R·I² en cada una). Si en una fuente la corriente real entra por su borne +, esa fuente no entrega energía, sino que la absorbe: <strong>trabaja como receptor</strong>, como una batería que se está cargando, y su E·I se resta de lo que entregan las demás.</p>
 <p>En los ejemplos siguientes, primero con dos mallas, después con tres y por último con cuatro nudos, verás cómo se aplican estas leyes para resolver un circuito paso a paso.</p>
 </div>
 </div>
@@ -374,7 +378,7 @@
 <li>Resuelve en tu cuaderno el circuito K3 de la colección: I<sub>1</sub>, I<sub>2</sub> e I<sub>3</sub>.</li>
 <li>Compara tus resultados con los amperímetros. ¿Alguna corriente sale negativa? ¿Qué significa?</li>
 <li>Comprueba la ley de nudos con las lecturas: en el nudo A entra I<sub>1</sub> y salen I<sub>2</sub> e I<sub>3</sub>.</li>
-<li>Coloca un voltímetro entre los dos cables sueltos de la derecha, empezando por el de arriba (nudo A). Mide V<sub>AB</sub> = V<sub>A</sub> − V<sub>B</sub>. Comprueba que vale R<sub>2</sub>·I<sub>2</sub>.</li>
+<li>Coloca un voltímetro entre los dos cables sueltos de la derecha, empezando por el de arriba (nudo A). Mide V<sub>AB</sub> = V<sub>A</sub> − V<sub>B</sub>, la tensión del nudo A respecto del B: si sale negativa, A está a menos tensión que B. Comprueba que vale R<sub>2</sub>·I<sub>2</sub>.</li>
 <li>Coloca otro voltímetro entre los dos cables sueltos de la izquierda, empezando por el de abajo: mide la tensión en R<sub>1</sub>. Comprueba que vale R<sub>1</sub>·I<sub>1</sub> y que se cumple la ecuación de la malla de la izquierda.</li>
 <li>Haz clic derecho sobre el amperímetro de la rama central y elige <em>Permutar terminales</em>. ¿Qué cambia en la lectura? ¿Ha cambiado la corriente que circula?</li>
 </ol>

@@ -75,7 +75,7 @@
 <div class="marco-teoria"><strong>Trabajo</strong>&nbsp;<strong>por unidad de&nbsp;carga</strong>&nbsp;ejercido por el&nbsp;campo eléctrico&nbsp;sobre una&nbsp;partícula&nbsp;cargada para moverla entre dos posiciones determinadas.</div>
 <p>Así pues, la tensión eléctrica es trabajo (W) o energía (E) dividido entre la carga eléctrica (q).</p>
 <div class="marco-formula" style="display: table !important; width: fit-content !important; max-width: 100% !important; box-sizing: border-box; margin-left: auto !important; margin-right: auto !important;"><p class="formula-bloque">\[V=\frac{W}{q}=\frac{E}{q}\]</p></div>
-<p>La unidad de medida de la tensión eléctrica en el Sistema Internacional es el&nbsp;<strong>voltio (V)</strong>, que equivale a <strong>un julio partido por un culombio</strong> \(1V=1\frac{J}{C}\).</p>
+<p>La unidad de medida de la tensión eléctrica en el Sistema Internacional es el&nbsp;<strong>voltio (V)</strong>, que equivale a <strong>un julio partido por un culombio</strong> \(1V=1\frac{J}{C}\). Por ejemplo, una pila de 9 V da 9 J de energía a cada culombio de carga que hace circular.</p>
 <p>Hay que tener en cuenta que, para que haya un movimiento de electrones (corriente eléctrica), lo que debe haber es una diferencia de energía entre dos puntos del conductor (igual que, para que algo se deslice por gravedad por un plano, debe haber una diferencia de energía potencial -altura- entre sus extremos). Por eso, si tengo por ejemplo dos puntos de un circuito a 10 000 voltios, entre ellos no se producirá ninguna corriente eléctrica (de la misma forma que, si tengo una repisa perfectamente horizontal, nada se caerá de ella por muy alta que la coloque).&nbsp;</p>
 <p>Lo importante es, por tanto, la <strong>diferencia de potencial eléctrico</strong> entre dos puntos y por eso al voltaje se le llama también diferencia de potencial (d.d.p.). Por consiguiente, <strong>el voltaje siempre hay que considerarlo (y medirlo) entre dos puntos de un circuito.</strong> Eso sí, de igual forma que para medir las alturas en un experimento de física consideramos un origen fijo (suelo) con altura cero, en electricidad también solemos considerar un "suelo" a 0 V, que es el <strong>potencial de tierra</strong>.</p>
 <p>El aparato con el que se mide el voltaje entre dos puntos de un circuito es el <strong>voltímetro</strong>, que debe colocarse <strong>en paralelo</strong> (un extremo en cada uno de los puntos de referencia a medir).</p></div></div></section></div>
@@ -96,6 +96,7 @@
 <li>Mientras mayor sea la <strong>longitud</strong><strong> (L)</strong> que debe atravesar la corriente, <strong>mayor</strong> dificultad (<strong>resistencia</strong>) se encontrará.</li>
 <li>Mientras mayor sea la <strong>sección de paso (S)</strong>, <strong>menos resistencia</strong> se encontrará.</li>
 </ul>
+<p>La <strong>resistividad</strong> (ρ) es la parte que depende del material: mide lo mal que conduce. Es la resistencia que tendría un trozo de ese material de 1 m de largo y 1 m² de sección. Cuanto menor es la resistividad, mejor conductor es el material: por eso los cables son de cobre y no de hierro, que tiene una resistividad unas cinco veces mayor.</p>
 <p>Sabiendo todo esto, podemos expresar la resistencia eléctrica de la siguiente manera:</p>
 <div class="marco-formula" style="display: table !important; width: fit-content !important; max-width: 100% !important; box-sizing: border-box; margin-left: auto !important; margin-right: auto !important;"><p class="formula-bloque">\[R=\rho \frac{L}{S}\]</p></div>
 <p>Donde:</p>
@@ -105,8 +106,8 @@
 <li>L: longitud del conductor (m)</li>
 <li>S: sección transversal del conductor (m<sup>2</sup> o mm<sup>2</sup>, según las unidades de ρ)</li>
 </ul>
-<p>En la expresión \(R=ρL/S\), las unidades deben ser coherentes. Si ρ está en Ω·m, utiliza L en metros y S en m². Si ρ está en Ω·mm²/m, utiliza L en metros y S en mm². No mezcles ambos sistemas dentro del mismo cálculo.</p>
-<p>A continuación tienes una tabla con los valores de resistividad para diversos materiales comunes:</p>
+<p>En la expresión \(R=ρL/S\), las unidades deben ser coherentes. Si ρ está en Ω·m, utiliza L en metros y S en m². Si ρ está en Ω·mm²/m, utiliza L en metros y S en mm². No mezcles ambos sistemas dentro del mismo cálculo. Para pasar de uno a otro, recuerda que 1 mm² = 10<sup>-6</sup> m², así que 1 Ω·mm²/m = 10<sup>-6</sup> Ω·m: el cobre, con 1,71·10<sup>-8</sup> Ω·m, tiene 0,0171 Ω·mm²/m. Y si te dan el diámetro d del hilo en lugar de su sección, como la sección es un círculo, S = π·d²/4.</p>
+<p>La tabla siguiente recoge la resistividad a 20 °C, en Ω·m, de algunos materiales comunes, ordenados de mejor a peor conductor. De ahí sacarás el valor de ρ que necesites para calcular la resistencia de un conductor:</p>
 <div class="tabla-desplazable" style="max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch;"><table border="1" style="height: 350px; width: 300px; border-color: #000000; border-collapse: collapse; margin-left: auto; margin-right: auto;" cellspacing="0">
 <thead>
 <tr style="background-color: #648f59; border-color: #ffffff; height: 47px;">
@@ -196,7 +197,7 @@
 <li>α: coeficiente de temperatura del material (K<sup>-1</sup> o °C<sup>-1</sup>)</li>
 <li>T: temperatura para calcular R (°C)</li>
 </ul>
-<p>El <strong>coeficiente de temperatura</strong> varía para los diferentes materiales. Podemos completar la tabla anterior de las resistividades con los coeficientes de temperatura y así podremos calcular la resistencia a cualquier temperatura:</p>
+<p>El <strong>coeficiente de temperatura</strong> (α) dice cuánto crece la resistencia por cada grado que sube la temperatura, como fracción de su valor a 20 °C: con α = 0,005 °C<sup>-1</sup>, la resistencia aumenta un 0,5 % por cada grado. Como el aumento es proporcional a lo que sube la temperatura, a esta fórmula se le llama <strong>modelo lineal</strong>. El coeficiente de temperatura varía para los diferentes materiales. Podemos completar la tabla anterior de las resistividades con los coeficientes de temperatura y así podremos calcular la resistencia a cualquier temperatura (un guion indica que no damos ese dato):</p>
 <div class="tabla-desplazable" style="max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch;"><table border="1" style="height: 350px; width: 450px; border-color: #000000; border-collapse: collapse; margin-left: auto; margin-right: auto;" cellspacing="0">
 <thead>
 <tr style="background-color: #648f59; border-color: #ffffff; height: 47px;">
@@ -283,7 +284,7 @@
 </button></header>
 <div class="box-content">
 <div id="idevice-mss2y3iq-6elogwenx" class="idevice_node udl-content" data-idevice-path="../idevices/udl-content/" data-idevice-type="udl-content">
-<div class="exe-udlContent exe-udlContent-representation"><section class="exe-udlContent-block"><div class="exe-udlContent-content"><div class="exe-udlContent-content-main"><p>La <strong>ley de Ohm</strong>, enunciada por Georg Simon Ohm, relaciona intensidad, tensión y resistencia. Se aplica a un conductor óhmico mientras se mantengan constantes sus condiciones físicas, especialmente la temperatura.</p>
+<div class="exe-udlContent exe-udlContent-representation"><section class="exe-udlContent-block"><div class="exe-udlContent-content"><div class="exe-udlContent-content-main"><p>La <strong>ley de Ohm</strong>, enunciada por Georg Simon Ohm, relaciona intensidad, tensión y resistencia. Se aplica a un conductor óhmico (el que cumple esta ley, como un metal cuya temperatura no cambia) mientras se mantengan constantes sus condiciones físicas, especialmente la temperatura.</p>
 <div class="marco-teoria">En esas condiciones, la diferencia de potencial entre los extremos del conductor es directamente proporcional a la intensidad que lo atraviesa.</div>
 <p>La constante de proporcionalidad es precisamente lo que conocemos como <strong>resistencia eléctrica.</strong> Por lo tanto, la expresión matemática de la ley de Ohm es:</p>
 <div class="marco-formula" style="display: table !important; width: fit-content !important; max-width: 100% !important; box-sizing: border-box; margin-left: auto !important; margin-right: auto !important;"><p class="formula-bloque">\[V=R \cdot I\]</p></div>
