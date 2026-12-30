@@ -494,7 +494,7 @@ function paso(dt){let h=dt/8;for(let i=0;i<8;i++){const tau=estado(th).tau;w+=(D
     const tau=estado(th).tau;if(Math.abs(w)<0.02&&Math.abs(tau)<0.05&&tRun>0.6){quieto+=dt;if(quieto>0.6){setPlay(false);panelFun();
       live(cfg.col?'Punto muerto: con una sola bobina en la zona neutra el par es cero y el motor no arranca solo. Gira un poco el rotor y vuelve a conectar.':'Sin colector, el rotor ha oscilado y se ha parado con la bobina en la zona neutra.');}}else quieto=0;
     acc+=dt;if(acc>0.05){acc=0;panelFun();}}
-function loop(now){const dt=Math.min(0.1,(now-last)/1000);last=now;
+function loop(now){const dt=Math.max(0,Math.min(0.1,(now-last)/1000));last=now;
   if(playing)paso(dt);
   if(three){camUpdate(three,dt);
     if(modo==='des'){if(Math.abs(expTarget-expF)>1e-4){expF+=Math.sign(expTarget-expF)*Math.min(Math.abs(expTarget-expF),dt*0.7);$('exp').value=Math.round(expF*100);}

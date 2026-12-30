@@ -514,7 +514,7 @@ if(R){
   const lbl=()=>{const c=R.renderer.domElement;c.setAttribute('role','img');c.setAttribute('aria-label','Montaje en 3D: '+TXT[S.modo].tit.toLowerCase()+'. El estado se describe debajo.');};
   let t0=performance.now();
   const listo=()=>{if(!R.conEntorno&&R.host.clientWidth>0&&R.host.clientHeight>0){resize(R);R.entorno();R.conEntorno=true;}return R.conEntorno;};
-  const loop=t=>{const dt=Math.min(0.05,(t-t0)/1000);t0=t;if(visible&&listo()){paso(dt);camUpdate(R,dt);R.renderer.render(R.scene,R.cam);}lbl();requestAnimationFrame(loop);};
+  const loop=t=>{const dt=Math.max(0,Math.min(0.05,(t-t0)/1000));t0=t;if(visible&&listo()){paso(dt);camUpdate(R,dt);R.renderer.render(R.scene,R.cam);}lbl();requestAnimationFrame(loop);};
   requestAnimationFrame(loop);
   /* banco de pruebas: avanza la simulación de forma síncrona */
   window.__c3d={R,sim(seg){listo();for(let i=0;i<seg*30;i++){paso(1/30);camUpdate(R,1/30);}R.renderer.render(R.scene,R.cam);},S,W};

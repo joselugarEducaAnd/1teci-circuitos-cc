@@ -104,7 +104,7 @@ input[type=number]{font:inherit;font-size:13px;padding:2px 4px;border:1px solid 
         <div class="row"><label for="sF">Fuente</label><input type="range" id="sF" min="0" max="48" step="0.5" value="24" style="flex:1"><span class="nw"><input type="number" id="nF" min="0" max="48" step="0.1" value="24" style="width:5.5em" aria-label="Tensión de la fuente en voltios"> V</span></div>
         <div class="row"><label for="sD">Ciclo de trabajo</label><input type="range" id="sD" min="0" max="100" step="0.5" value="50" style="flex:1"><span class="nw"><input type="number" id="nD" min="0" max="100" step="0.1" value="50" style="width:5.5em" aria-label="Ciclo de trabajo en tanto por ciento"> %</span></div>
       </div>
-      <div class="row"><label for="sT">Par de carga T<sub>u</sub></label><input type="range" id="sT" min="0" max="0.3" step="0.0005" value="0.0637" style="flex:1"><span class="nw"><input type="number" id="nT" min="0" step="0.0001" value="0.0637" style="width:6.5em" aria-label="Par de carga en newton metro"> N·m</span></div>
+      <div class="row"><label for="sT"><span>Par de carga T<sub>u</sub></span></label><input type="range" id="sT" min="0" max="0.3" step="0.0005" value="0.0637" style="flex:1"><span class="nw"><input type="number" id="nT" min="0" step="0.0001" value="0.0637" style="width:6.5em" aria-label="Par de carga en newton metro"> N·m</span></div>
       <div class="controls">
         <button id="bArr" type="button" class="main">▶ Arrancar desde parado</button>
         <button id="bBlo" type="button" aria-pressed="false">Bloquear el eje</button>
@@ -114,15 +114,15 @@ input[type=number]{font:inherit;font-size:13px;padding:2px 4px;border:1px solid 
 
     <div id="ctlGen" hidden>
       <div class="row"><label for="sN">Velocidad del eje n</label><input type="range" id="sN" min="0" max="3000" step="10" value="1800" style="flex:1"><span class="nw"><input type="number" id="nN" min="0" max="6000" step="1" value="1800" style="width:6em" aria-label="Velocidad en revoluciones por minuto"> rpm</span></div>
-      <div class="row"><label for="sR">Resistencia de la carga R<sub>L</sub></label><input type="range" id="sR" min="1" max="100" step="0.5" value="10" style="flex:1"><span class="nw"><input type="number" id="nR" min="0.5" max="1000" step="0.1" value="10" style="width:6em" aria-label="Resistencia de la carga en ohmios"> Ω</span></div>
+      <div class="row"><label for="sR"><span>Resistencia de la carga R<sub>L</sub></span></label><input type="range" id="sR" min="1" max="100" step="0.5" value="10" style="flex:1"><span class="nw"><input type="number" id="nR" min="0.5" max="1000" step="0.1" value="10" style="width:6em" aria-label="Resistencia de la carga en ohmios"> Ω</span></div>
     </div>
 
     <details class="row" id="datos" style="display:block">
       <summary style="cursor:pointer;font-size:13px;color:var(--acc2);font-weight:bold">Datos del motor</summary>
       <div class="row">
-        <label>R<sub>a</sub> <input type="number" id="pRa" min="0.05" step="0.01" value="2" style="width:5.5em"> Ω</label>
+        <label><span>R<sub>a</sub></span> <input type="number" id="pRa" min="0.05" step="0.01" value="2" style="width:5.5em"> Ω</label>
         <label>k <input type="number" id="pK" min="0.001" step="0.0001" value="0.0477" style="width:6.5em"> V·s/rad</label>
-        <label>T<sub>p</sub> <input type="number" id="pTp" min="0" step="0.0001" value="0.0080" style="width:6.5em"> N·m</label>
+        <label><span>T<sub>p</sub></span> <input type="number" id="pTp" min="0" step="0.0001" value="0.0080" style="width:6.5em"> N·m</label>
         <button id="bEj" type="button" class="btn">Motor del ejemplo resuelto</button>
       </div>
       <p class="note">k es la constante del motor (k<sub>e</sub> = k<sub>t</sub> = k). T<sub>p</sub> es el par de las pérdidas mecánicas y magnéticas: P<sub>m</sub> = T<sub>p</sub>·ω. Con los datos del ejemplo resuelto del libro (12 V, R<sub>a</sub> = 2 Ω, 1,5 A, 1800 rpm y 1,5 W de pérdidas) puedes comprobar sus resultados.</p>
@@ -411,7 +411,7 @@ mats3();three=initView($('view'),HOME,null);if(three)buildBanco(three.scene);
 window.__banco={calc,arranque,P,set,EJ,vMed};
 sync();
 let last=performance.now();
-function loop(now){const dt=Math.min(0.05,(now-last)/1000);last=now;
+function loop(now){const dt=Math.max(0,Math.min(0.05,(now-last)/1000));last=now;
   if(anim){anim.ts+=dt/anim.slow;if(anim.ts>=anim.A.tEnd){anim.ts=anim.A.tEnd;drawArr(anim.A,anim.ts);anim=null;$('tag3d').textContent='Giro ralentizado en la vista';render();}else{drawArr(anim.A,anim.ts);render();}}
   const R=window.__banco.cur||calc();
   if(three){camUpdate(three,dt);upd3D(R,dt);tDisp+=dt;if(tDisp>0.15){tDisp=0;displays(R);}three.renderer.render(three.scene,three.cam);}
